@@ -1,0 +1,19 @@
+# skill-router
+
+> Zero-dependency lazy-loading skill router (CLI + MCP stdio server) for AI coding agents.
+
+## Summary
+`skill-router` solves context-window bloat for AI coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI) that use `SKILL.md` instruction libraries. Instead of preloading 50-200+ skills into every prompt, it indexes YAML frontmatter (`name`, `description`, `tags`) and folder categories locally and lazy-loads only the top 1-2 relevant skills on demand.
+
+## Key Facts
+- Language: Python 3.9+ (standard library only, zero third-party dependencies)
+- Transports: CLI (`skill-router find|read|list|index`) and MCP stdio JSON-RPC 2.0 (`skill-router mcp`)
+- MCP Tools: `search_skills(query, limit)`, `read_skill(name)`, `list_categories()`
+- License: MIT
+- Repository: https://github.com/Orcunboyuk/skill-router
+
+## Docs
+- English README: https://github.com/Orcunboyuk/skill-router/blob/main/README.md
+- Turkish README: https://github.com/Orcunboyuk/skill-router/blob/main/README.tr.md
+- Agent Skill Definition: https://github.com/Orcunboyuk/skill-router/blob/main/SKILL.md
+- MCP Registry Metadata: https://github.com/Orcunboyuk/skill-router/blob/main/server.json

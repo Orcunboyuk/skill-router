@@ -23,6 +23,13 @@ Claude Code, Cursor, Codex, Antigravity ve Gemini CLI gibi AI kodlama ajanları 
 - **Çoklu Dizin & Eklenti Desteği:** `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.agents/skills`, `SKILL_ROUTER_DIRS`, opsiyonel `catalog.json` ve pasif (`disabled`) `plugin.json` paketlerini tarar.
 - **Genişletilebilir Eş Anlamlılar:** Dahili teknik + Türkçe/İngilizce alias desteği ve `--aliases custom.json` ile özelleştirme.
 
+### Bağlam (Context) & Token Etkisi
+
+| Yaklaşım | Her Turda Yüklenen | Ortalama Bağlam Maliyeti |
+| :--- | :--- | :--- |
+| 150+ `SKILL.md` dosyasını peşin yükleme | Tüm skill içerikleri sistem prompt'unda | ~80.000 – 120.000 token |
+| **`skill-router` (CLI / MCP)** | Yalnızca 3 araç şeması + ilgili 1–2 skill | **~450 – 1.500 token (~%98 tasarruf)** |
+
 ---
 
 ## Hızlı Başlangıç
@@ -100,6 +107,14 @@ Sunulan MCP araçları:
 
 - Yalnızca yerel `SKILL.md`, opsiyonel `catalog.json` ve `plugin.json` dosyalarını okur.
 - Ağ isteği yapmaz, telemetri toplamaz, üçüncü parti paket gerektirmez. Ayrıntılar için [SECURITY.md](SECURITY.md).
+
+## Sıkça Sorulan Sorular (SSS)
+
+**Onlarca `SKILL.md` dosyasının AI ajan bağlamını doldurmasını nasıl engellerim?**  
+`skill-router mcp --root /path/to/skills` komutunu MCP sunucusu olarak ekleyin; ajan önce `search_skills` ile doğru skill'i bulur, ardından yalnızca gerekirse `read_skill` ile tam içeriği okur.
+
+**Harici Python paketi veya vektör veritabanı gerektirir mi?**  
+Hayır. Yalnızca Python 3.9+ standart kütüphanesiyle çalışır.
 
 ## Lisans
 

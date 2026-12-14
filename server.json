@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Orcunboyuk/skill-router",
+  "description": "Zero-dependency lazy-loading skill router (CLI + MCP stdio server) for SKILL.md libraries. Prevents AI coding agent context bloat.",
+  "repository": {
+    "url": "https://github.com/Orcunboyuk/skill-router",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "skill-router",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

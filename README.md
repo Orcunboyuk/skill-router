@@ -23,6 +23,13 @@ AI coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI) support `
 - **Multi-root & plugin aware:** Scans `.claude/skills`, `.cursor/skills`, `.codex/skills`, `.agents/skills`, `SKILL_ROUTER_DIRS`, optional `catalog.json`, and disabled `plugin.json` packs.
 - **Extensible aliases:** Built-in domain & bilingual (`EN`/`TR`) aliases + `--aliases custom.json`.
 
+### Context & Token Impact
+
+| Setup | Loaded on Every Turn | Typical Context Cost |
+| :--- | :--- | :--- |
+| Preloading 150+ `SKILL.md` files | All skill bodies in system prompt | ~80,000 – 120,000 tokens |
+| **`skill-router` (CLI / MCP)** | 3 tool schemas + top 1–2 matched skills on demand | **~450 – 1,500 tokens (~98% reduction)** |
+
 ---
 
 ## Quick Start
@@ -100,6 +107,14 @@ Available MCP tools:
 
 - Reads only local `SKILL.md`, optional `catalog.json`, and optional `plugin.json` metadata.
 - Zero network calls, zero telemetry, zero external dependencies. See [SECURITY.md](SECURITY.md).
+
+## FAQ
+
+**How do I prevent dozens of `SKILL.md` files from filling my AI agent's context window?**  
+Point `skill-router` to your skills directory (`skill-router mcp --root /path/to/skills`) and let the agent call `search_skills` first, then `read_skill` only for the matching skill.
+
+**Does `skill-router` require `pip` dependencies or an external vector database?**  
+No. It runs on Python 3.9+ standard library only and uses fast local metadata/alias scoring.
 
 ## License
 
