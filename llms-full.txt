@@ -1,0 +1,46 @@
+# skill-router — Full LLM & AI Agent Reference
+
+> Zero-dependency lazy-loading skill router (CLI + MCP stdio server) for AI coding agents.
+> Repository: https://github.com/Orcunboyuk/skill-router
+> License: MIT
+
+## Why skill-router exists
+AI coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI) use `SKILL.md` files for domain instructions. Loading 150+ `SKILL.md` files upfront consumes ~80,000-120,000 tokens per turn. `skill-router` keeps all `SKILL.md` files out of the initial prompt, indexes their YAML frontmatter (`name`, `description`, `tags`) and folder categories locally, and lazy-loads only the top 1-2 relevant files on demand (~450-1,500 tokens, ~98% reduction).
+
+## Installation
+- Via pip (from GitHub): `pip install git+https://github.com/Orcunboyuk/skill-router.git`
+- Via pipx (from GitHub): `pipx install git+https://github.com/Orcunboyuk/skill-router.git`
+- Local editable: `git clone https://github.com/Orcunboyuk/skill-router.git && cd skill-router && pip install -e .`
+
+## CLI Commands
+- `skill-router find <keywords...> [--root DIR] [--top N] [--json]`
+- `skill-router read <skill-name> [--root DIR]`
+- `skill-router list [--root DIR] [--json]`
+- `skill-router index [--root DIR] [--out catalog.json]`
+- `skill-router mcp [--root DIR] [--catalog FILE] [--plugins-dir DIR] [--aliases FILE]`
+
+## MCP Server Configuration (stdio JSON-RPC 2.0)
+```json
+{
+  "mcpServers": {
+    "skill-router": {
+      "command": "skill-router",
+      "args": ["mcp", "--root", "/path/to/your/skills"]
+    }
+  }
+}
+```
+
+## MCP Tools
+1. `search_skills(query: string, limit: integer = 5)` -> Returns ranked matches (`score`, `name`, `category`, `skill_file`, `description`).
+2. `read_skill(name: string)` -> Returns full `SKILL.md` content for the requested skill.
+3. `list_categories()` -> Returns total count and per-category counts.
+
+## Python Library API
+```python
+from pathlib import Path
+from skill_router import discover_skills, search_skills
+
+entries = discover_skills(roots=[Path("/path/to/skills")])
+hits = search_skills(entries, ["esp32", "freertos"], limit=5)
+```
